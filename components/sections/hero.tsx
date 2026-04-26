@@ -4,325 +4,164 @@ import { CONFIG } from "@/lib/config"
 
 export function Hero() {
   return (
-    <>
-      {/* Hero-specific styles injected inline */}
-      <style>{`
-        .hero-section {
-          padding: 24px 16px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          background-color: #0D3A7A;
-        }
+    <section id="hero" className="relative min-h-screen bg-[#0D3A7A] overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Subtle radial gradient */}
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#1B5FBF]/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#0A2D5C]/50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
+      </div>
 
-        .hero-card {
-          position: relative;
-          width: 100%;
-          max-width: 100%;
-          border-radius: 24px;
-          overflow: hidden;
-          box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15), 0 8px 32px rgba(13,58,122,0.45);
-        }
-
-        .hero-image-wrapper {
-          position: relative;
-          width: 100%;
-          padding-top: 110%;
-        }
-
-        .hero-image {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: top center;
-          display: block;
-        }
-
-        .hero-overlay {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 60%;
-          background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 100%);
-          pointer-events: none;
-          z-index: 1;
-        }
-
-        .hero-content {
-          position: absolute;
-          bottom: 24px;
-          left: 24px;
-          right: 24px;
-          color: #ffffff;
-          text-align: left;
-          z-index: 2;
-        }
-
-        .hero-eyebrow {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 12px;
-        }
-
-        .hero-eyebrow-line {
-          display: block;
-          width: 20px;
-          height: 1px;
-          background-color: #C9A33B;
-        }
-
-        .hero-eyebrow-text {
-          font-size: 0.625rem;
-          font-weight: 700;
-          letter-spacing: 0.25em;
-          text-transform: uppercase;
-          color: #C9A33B;
-          text-shadow: 0 1px 6px rgba(0,0,0,0.6);
-        }
-
-        .hero-title {
-          font-family: Georgia, 'Times New Roman', serif;
-          font-size: 2.2rem;
-          font-weight: 700;
-          line-height: 0.9;
-          text-transform: uppercase;
-          margin-bottom: 14px;
-          text-shadow: 0 2px 10px rgba(0,0,0,0.6);
-          color: #ffffff;
-        }
-
-        .hero-title-accent {
-          color: #C9A33B;
-        }
-
-        .hero-title-sub {
-          display: block;
-          font-family: system-ui, sans-serif;
-          font-size: 1rem;
-          font-weight: 300;
-          color: rgba(255,255,255,0.55);
-          text-transform: none;
-          letter-spacing: 0.05em;
-          margin-top: 10px;
-        }
-
-        .hero-subtitle {
-          font-size: 0.875rem;
-          line-height: 1.6;
-          color: rgba(255,255,255,0.80);
-          margin-bottom: 20px;
-          text-shadow: 0 1px 6px rgba(0,0,0,0.5);
-          max-width: 320px;
-        }
-
-        .hero-cta-row {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-        }
-
-        .hero-cta {
-          display: inline-block;
-          background-color: #C9A33B;
-          color: #ffffff;
-          padding: 12px 28px;
-          border-radius: 50px;
-          text-decoration: none;
-          font-weight: 700;
-          font-size: 0.75rem;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          text-align: center;
-          box-shadow: 0 4px 16px rgba(201,163,59,0.45);
-          border: none;
-          transition: background-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .hero-cta:hover {
-          background-color: #b8922e;
-          box-shadow: 0 6px 20px rgba(201,163,59,0.55);
-        }
-
-        .hero-cta-secondary {
-          display: inline-block;
-          background-color: transparent;
-          color: rgba(255,255,255,0.78);
-          padding: 12px 24px;
-          border-radius: 50px;
-          text-decoration: none;
-          font-weight: 600;
-          font-size: 0.75rem;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          text-align: center;
-          border: 1px solid rgba(255,255,255,0.28);
-          transition: border-color 0.25s ease, color 0.25s ease;
-        }
-
-        .hero-cta-secondary:hover {
-          border-color: rgba(201,163,59,0.6);
-          color: #C9A33B;
-        }
-
-        .hero-badge {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 14px;
-        }
-
-        .hero-badge-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background-color: #C9A33B;
-          animation: pulse 2s infinite;
-        }
-
-        .hero-badge-label {
-          font-size: 0.625rem;
-          font-weight: 700;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #C9A33B;
-          padding: 4px 12px;
-          border: 1px solid rgba(201,163,59,0.45);
-          border-radius: 9999px;
-        }
-
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.4; }
-        }
-
-        /* ── Desktop (≥ 1024px) ── */
-        @media (min-width: 1024px) {
-          .hero-section {
-            padding: 60px 40px;
-          }
-
-          .hero-card {
-            max-width: 1000px;
-            border-radius: 32px;
-          }
-
-          .hero-image-wrapper {
-            padding-top: 56.25%; /* 16:9 */
-          }
-
-          .hero-overlay {
-            height: 50%;
-            background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 100%);
-          }
-
-          /* Also add left-side gradient for desktop text readability */
-          .hero-overlay-left {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 55%;
-            height: 100%;
-            background: linear-gradient(to right, rgba(5,18,45,0.70) 0%, transparent 100%);
-            pointer-events: none;
-            z-index: 1;
-          }
-
-          .hero-content {
-            bottom: 40px;
-            left: 48px;
-            right: auto;
-            max-width: 50%;
-          }
-
-          .hero-title {
-            font-size: 3rem;
-          }
-
-          .hero-title-sub {
-            font-size: 1.2rem;
-          }
-
-          .hero-subtitle {
-            font-size: 1.05rem;
-          }
-
-          .hero-eyebrow-text {
-            font-size: 0.688rem;
-          }
-        }
-
-        /* ── Large desktop (≥ 1440px) ── */
-        @media (min-width: 1440px) {
-          .hero-title {
-            font-size: 3.5rem;
-          }
-        }
-      `}</style>
-
-      <section id="hero" className="hero-section">
-        <div className="hero-card">
-          <div className="hero-image-wrapper">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={CONFIG.fotoHero}
-              alt={`${CONFIG.nome} — Nutricionista especialista em TEA e TDAH`}
-              className="hero-image"
-            />
-            {/* Bottom gradient overlay — localizado */}
-            <div className="hero-overlay" />
-            {/* Left gradient overlay — desktop only (hidden on mobile via opacity) */}
-            <div className="hero-overlay-left" />
-          </div>
-
-          {/* Text content — anchored bottom-left over the image */}
-          <div className="hero-content">
-            {/* Vagas abertas badge */}
-            <div className="hero-badge">
-              <span className="hero-badge-dot" />
-              <span className="hero-badge-label">Vagas Abertas</span>
+      {/* Main content container */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between min-h-screen py-12 lg:py-0">
+          
+          {/* Left column - Text content */}
+          <div className="flex-1 flex flex-col justify-center pt-8 lg:pt-0 lg:pr-12 xl:pr-20 order-2 lg:order-1">
+            {/* Badge - Vagas abertas */}
+            <div className="flex items-center gap-3 mb-6">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C9A33B] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C9A33B]" />
+              </span>
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#C9A33B] border border-[#C9A33B]/40 px-3 py-1.5 rounded-full">
+                Vagas Abertas
+              </span>
             </div>
 
             {/* Eyebrow */}
-            <div className="hero-eyebrow">
-              <span className="hero-eyebrow-line" />
-              <span className="hero-eyebrow-text">Especialista em TEA &amp; TDAH</span>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-8 h-px bg-[#C9A33B]" />
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#C9A33B]">
+                Especialista em TEA &amp; TDAH
+              </span>
             </div>
 
             {/* Main title */}
-            <h1 className="hero-title">
-              Autismo<br />
-              <span className="hero-title-accent">&amp; Nutrição</span>
-              <span className="hero-title-sub">Da Teoria à Prática</span>
+            <h1 className="mb-6">
+              <span className="block font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[0.95] tracking-tight">
+                Autismo
+              </span>
+              <span className="block font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#C9A33B] leading-[0.95] tracking-tight mt-1">
+                &amp; Nutrição
+              </span>
+              <span className="block text-base sm:text-lg lg:text-xl text-white/50 font-light tracking-wide mt-4">
+                Da Teoria à Prática
+              </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="hero-subtitle">
+            <p className="text-sm sm:text-base lg:text-lg text-white/75 leading-relaxed mb-8 max-w-md lg:max-w-lg">
               Atendimento especializado em Autismo, TDAH, seletividade alimentar
               e suplementação individualizada para famílias atípicas.
             </p>
 
             {/* CTAs */}
-            <div className="hero-cta-row">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <a
                 href={CONFIG.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-cta"
+                className="inline-flex items-center justify-center bg-[#C9A33B] hover:bg-[#b8922e] text-white px-8 py-4 rounded-full font-bold text-xs sm:text-sm tracking-[0.12em] uppercase transition-all duration-300 shadow-lg shadow-[#C9A33B]/30 hover:shadow-xl hover:shadow-[#C9A33B]/40 hover:-translate-y-0.5"
               >
                 Agendar Consulta
               </a>
-              <a href="#sobre" className="hero-cta-secondary">
+              <a
+                href="#sobre"
+                className="inline-flex items-center justify-center bg-transparent hover:bg-white/5 text-white/80 hover:text-[#C9A33B] px-8 py-4 rounded-full font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase border border-white/25 hover:border-[#C9A33B]/50 transition-all duration-300"
+              >
                 Saiba mais
               </a>
             </div>
+
+            {/* Trust indicators */}
+            <div className="flex flex-wrap items-center gap-6 mt-10 pt-8 border-t border-white/10">
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-[#C9A33B]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <span className="text-xs sm:text-sm text-white/60">Atendimento Online</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-[#C9A33B]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <span className="text-xs sm:text-sm text-white/60">Todo Brasil</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-[#C9A33B]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <span className="text-xs sm:text-sm text-white/60">{CONFIG.crn}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right column - Image */}
+          <div className="flex-1 flex items-center justify-center lg:justify-end order-1 lg:order-2 mb-8 lg:mb-0">
+            <div className="relative">
+              {/* Decorative ring behind image */}
+              <div className="absolute inset-0 -m-4 lg:-m-6 border-2 border-[#C9A33B]/20 rounded-[2rem] lg:rounded-[3rem] rotate-3" />
+              <div className="absolute inset-0 -m-8 lg:-m-12 border border-white/10 rounded-[2.5rem] lg:rounded-[4rem] -rotate-2" />
+              
+              {/* Main image container */}
+              <div className="relative w-[280px] sm:w-[320px] lg:w-[420px] xl:w-[480px]">
+                {/* Glow effect behind image */}
+                <div className="absolute -inset-4 bg-gradient-to-br from-[#C9A33B]/20 via-transparent to-[#1B5FBF]/20 rounded-[2rem] blur-2xl" />
+                
+                {/* Image wrapper with organic shape */}
+                <div className="relative overflow-hidden rounded-[1.5rem] lg:rounded-[2rem] border-4 border-white/90 shadow-2xl shadow-black/30">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={CONFIG.fotoHero}
+                    alt={`${CONFIG.nome} — Nutricionista especialista em TEA e TDAH`}
+                    className="w-full aspect-[3/4] object-cover object-top"
+                  />
+                  
+                  {/* Subtle overlay for depth */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D3A7A]/40 via-transparent to-transparent" />
+                </div>
+
+                {/* Floating accent card */}
+                <div className="absolute -bottom-4 -left-4 lg:-bottom-6 lg:-left-8 bg-white rounded-xl lg:rounded-2xl p-3 lg:p-4 shadow-xl shadow-black/20">
+                  <div className="flex items-center gap-2 lg:gap-3">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-[#C9A33B]/10 flex items-center justify-center">
+                      <svg className="w-5 h-5 lg:w-6 lg:h-6 text-[#C9A33B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-[10px] lg:text-xs text-gray-500 font-medium uppercase tracking-wide">Famílias</p>
+                      <p className="text-sm lg:text-base font-bold text-[#0D3A7A]">Atendidas</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating badge - top right */}
+                <div className="absolute -top-2 -right-2 lg:-top-4 lg:-right-4 bg-[#C9A33B] text-white rounded-full px-3 py-1.5 lg:px-4 lg:py-2 shadow-lg shadow-[#C9A33B]/30">
+                  <span className="text-[10px] lg:text-xs font-bold tracking-wide uppercase">Especialista</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+
+      {/* Bottom wave/curve transition */}
+      <div className="absolute bottom-0 left-0 right-0">
+        <svg 
+          viewBox="0 0 1440 120" 
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-auto"
+          preserveAspectRatio="none"
+        >
+          <path 
+            d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" 
+            fill="white"
+          />
+        </svg>
+      </div>
+    </section>
   )
 }
